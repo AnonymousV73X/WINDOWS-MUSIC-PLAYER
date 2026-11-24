@@ -262,7 +262,8 @@ class DiscoveryView {
             Search any song and download high-quality M4A audio directly to your library.
           </p>
 
-          <div class="discovery-search-wrap" style="position: relative; width: 100%; max-width: none; display: flex; align-items: center;">
+          <div class="discovery-search-wrap" style="position: relative; width: 100%; max-width: none; display: flex; align-items: center; gap: 10px;">
+            <div style="position: relative; flex: 1; min-width: 0;">
             <input 
               type="text" 
               id="discovery-search-input" 
@@ -281,6 +282,11 @@ class DiscoveryView {
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
               <div id="discovery-search-spinner" style="display: none; width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.25); border-top-color: #000; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+            </button>
+            </div>
+            <button id="discovery-video-dl-btn" style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; height: 46px; padding: 0 18px; border-radius: 23px; border: 1px solid var(--dv-border, rgba(255,255,255,0.12)); background: var(--dv-field-bg, rgba(255,255,255,0.06)); color: var(--text-primary); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.15s, border-color 0.15s;" onmouseenter="this.style.background='rgba(255,255,255,0.11)';this.style.borderColor='rgba(255,255,255,0.25)'" onmouseleave="this.style.background='var(--dv-field-bg, rgba(255,255,255,0.06))';this.style.borderColor='var(--dv-border, rgba(255,255,255,0.12))'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              
             </button>
           </div>
         </div>
@@ -313,6 +319,22 @@ class DiscoveryView {
     if (searchBtn) {
       searchBtn.addEventListener("click", () => {
         if (input) this._performSearch(input.value);
+      });
+    }
+
+    const videoDlBtn = this.container.querySelector("#discovery-video-dl-btn");
+    if (videoDlBtn) {
+      videoDlBtn.addEventListener("click", () => {
+        // Placeholder — Video Downloader coming soon
+        if (window._showActionToast) {
+          window._showActionToast("Video Downloader coming soon! 🎬");
+        } else {
+          const t = document.createElement("div");
+          t.className = "action-toast";
+          t.innerHTML = "<span>Video Downloader coming soon! 🎬</span>";
+          document.body.appendChild(t);
+          setTimeout(() => { t.classList.add("action-toast-exit"); setTimeout(() => t.remove(), 250); }, 2200);
+        }
       });
     }
   }
