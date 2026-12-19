@@ -166,6 +166,9 @@ function parseFileFromArgv(argv) {
   for (let i = 1; i < argv.length; i++) {
     const arg = argv[i];
     if (arg.startsWith("-")) continue;
+    if (arg.startsWith("http://") || arg.startsWith("https://")) {
+      return arg;
+    }
     const ext = path.extname(arg).toLowerCase();
     const audioExtensions = [
       ".mp3",
