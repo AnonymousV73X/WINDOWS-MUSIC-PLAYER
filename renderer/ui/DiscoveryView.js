@@ -262,7 +262,8 @@ class DiscoveryView {
             Search any song and download high-quality M4A audio directly to your library.
           </p>
 
-          <div class="discovery-search-wrap" style="position: relative; width: 100%; max-width: none; display: flex; align-items: center;">
+          <div class="discovery-search-wrap" style="position: relative; width: 100%; max-width: none; display: flex; align-items: center; gap: 10px;">
+            <div style="position: relative; flex: 1; min-width: 0;">
             <input 
               type="text" 
               id="discovery-search-input" 
@@ -281,6 +282,10 @@ class DiscoveryView {
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
               <div id="discovery-search-spinner" style="display: none; width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.25); border-top-color: #000; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+            </button>
+            </div>
+            <button id="discovery-video-dl-btn" title="Video Downloader" style="flex-shrink: 0; width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 1px solid var(--dv-border, rgba(255,255,255,0.12)); background: var(--dv-field-bg, rgba(255,255,255,0.06)); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s;" onmouseenter="this.style.background='rgba(255,255,255,0.11)';this.style.borderColor='rgba(255,255,255,0.25)'" onmouseleave="this.style.background='var(--dv-field-bg, rgba(255,255,255,0.06))';this.style.borderColor='var(--dv-border, rgba(255,255,255,0.12))'">
+              <svg width="18" height="18" viewBox="128 175 768 672" fill="currentColor" style="display: block;"><path d="M414.562 240.884c17.674 0 32 14.327 32 32 0 17.673-14.326 32-32 32H280c-48.601 0-88 39.399-88 88v302.014c0 48.602 39.399 88 88 88h466.766c48.601 0 88-39.398 88-88V549.966c0-17.673 14.327-32 32-32 17.673 0 32 14.327 32 32v144.932c0 83.948-68.053 152-152 152H280c-83.947 0-152-68.052-152-152V392.884c0-83.947 68.053-152 152-152h134.562zM422 479.254c0-24.634 26.667-40.03 48-27.713l126 72.746c21.333 12.317 21.333 43.109 0 55.426l-126 72.746c-21.333 12.317-48-3.079-48-27.713V479.254z m254.998-268.997c13.163-40.023 69.44-40.335 83.276-0.938l0.32 0.938 18.497 56.246 56.247 18.499c40.338 13.267 40.338 70.329 0 83.596l-56.247 18.497-18.497 56.247c-13.267 40.338-70.329 40.337-83.596 0l-18.499-56.247-56.246-18.497c-40.337-13.267-40.337-70.329 0-83.596l56.246-18.499 18.499-56.246z m39.143 85.837a44.002 44.002 0 0 1-28.051 28.051l-8.074 2.655 8.074 2.655a44.002 44.002 0 0 1 28.051 28.051l2.655 8.073 2.655-8.073 0.209-0.62a44.001 44.001 0 0 1 27.842-27.431l8.073-2.655-8.073-2.655a44.004 44.004 0 0 1-28.051-28.051l-2.655-8.074-2.655 8.074z"/></svg>
             </button>
           </div>
         </div>
@@ -313,6 +318,22 @@ class DiscoveryView {
     if (searchBtn) {
       searchBtn.addEventListener("click", () => {
         if (input) this._performSearch(input.value);
+      });
+    }
+
+    const videoDlBtn = this.container.querySelector("#discovery-video-dl-btn");
+    if (videoDlBtn) {
+      videoDlBtn.addEventListener("click", () => {
+        // Placeholder — Video Downloader coming soon
+        if (window._showActionToast) {
+          window._showActionToast("Video Downloader coming soon! 🎬");
+        } else {
+          const t = document.createElement("div");
+          t.className = "action-toast";
+          t.innerHTML = "<span>Video Downloader coming soon! 🎬</span>";
+          document.body.appendChild(t);
+          setTimeout(() => { t.classList.add("action-toast-exit"); setTimeout(() => t.remove(), 250); }, 2200);
+        }
       });
     }
   }

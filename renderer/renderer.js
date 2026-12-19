@@ -7,7 +7,7 @@
  * - EQ playing animation now persists across back-navigation in Artists, Albums & Playlists
  * - Fixed: renderPlaylistDetail rows were missing data-track-id (animation was never findable)
  * - Added _applyPlayingStateToDetailRows() — re-applies active/is-playing + eq-icon
- *   after every detail view render (Album, Artist & Playlist detail renderers)
+ * .  after every detail view render (Album, Artist & Playlist detail renderers)
  * - Fixed: virtual list translateY gap when songs are prepended/sorted to top
  * - Added Startup Section setting — user can choose which section the app opens to on launch
  * - Fixed: newly created playlists now appear in realtime without needing a restart
@@ -3434,31 +3434,41 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Play external file if passed on startup or from second instance
   async function playExternalFile(filePath) {
     if (!filePath) return;
-    const fileName = filePath.split(/[\\/]/).pop();
+    const isHttp = filePath.startsWith("http://") || filePath.startsWith("https://");
+    let rawName = filePath.split(/[\\/]/).pop() || "Stream";
+    if (isHttp) {
+      try {
+        const u = new URL(filePath);
+        const p = u.searchParams.get("path") || u.pathname;
+        rawName = decodeURIComponent(p.split("/").pop() || rawName);
+      } catch (_) {}
+    }
     const defaultTitle =
-      fileName.substring(0, fileName.lastIndexOf(".")) || fileName;
+      rawName.substring(0, rawName.lastIndexOf(".")) || rawName;
     const track = {
       id: "external-" + Date.now(),
       filePath: filePath,
       title: defaultTitle,
-      artist: "External File",
-      album: "Downloads",
+      artist: isHttp ? "LANBeam Stream" : "External File",
+      album: isHttp ? "Stream Vault" : "Downloads",
       duration: 0,
     };
 
-    try {
-      const res = await window.novaAPI.invoke("file:get-metadata", filePath);
-      if (res && res.success && res.metadata) {
-        track.title = res.metadata.title || defaultTitle;
-        track.artist = res.metadata.artist || "Unknown Artist";
-        track.album = res.metadata.album || "Unknown Album";
-        track.duration = res.metadata.duration || 0;
-        if (res.metadata.coverArt) {
-          track.coverArt = res.metadata.coverArt;
+    if (!isHttp) {
+      try {
+        const res = await window.novaAPI.invoke("file:get-metadata", filePath);
+        if (res && res.success && res.metadata) {
+          track.title = res.metadata.title || defaultTitle;
+          track.artist = res.metadata.artist || "Unknown Artist";
+          track.album = res.metadata.album || "Unknown Album";
+          track.duration = res.metadata.duration || 0;
+          if (res.metadata.coverArt) {
+            track.coverArt = res.metadata.coverArt;
+          }
         }
+      } catch (err) {
+        console.warn("Failed to read metadata for external file:", err.message);
       }
-    } catch (err) {
-      console.warn("Failed to read metadata for external file:", err.message);
     }
 
     await playTrack(track);
