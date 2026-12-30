@@ -4,7 +4,7 @@
  * Provides type-safe access to all configuration options with defaults.
  */
 
-const { ipcRenderer } = require('electron');
+const { ipcRenderer } = require("electron");
 
 class SettingsService {
   constructor() {
@@ -12,24 +12,25 @@ class SettingsService {
     this._settings = {};
     /** @type {Object} Default values */
     this._defaults = {
-      theme: 'dark',
-      accentColor: '#1DB954',
+      theme: "dark",
+      accentColor: "#1DB954",
       volume: 0.8,
       crossfadeDuration: 0,
       equalizer: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      repeatMode: 'off',
+      repeatMode: "off",
       shuffle: false,
       showLyrics: false,
-      visualizerStyle: 'bars',
+      visualizerStyle: "bars",
       scanFolders: [],
-      sortOrder: 'title',
-      sortDirection: 'asc',
+      sortOrder: "title",
+      sortDirection: "asc",
       miniPlayer: false,
       alwaysOnTop: false,
       hardwareAcceleration: true,
-      outputDevice: 'default',
-      language: 'en',
+      outputDevice: "default",
+      language: "en",
       expandedSidebar: false, // Task 5: Experimental expanded sidebar for smaller screens
+      fullGlass: false,
     };
     this._onChangedCallbacks = [];
     this._loaded = false;
@@ -41,7 +42,7 @@ class SettingsService {
    */
   async load() {
     try {
-      const result = await ipcRenderer.invoke('settings:get-all');
+      const result = await ipcRenderer.invoke("settings:get-all");
       if (result.success) {
         // Merge with defaults to fill any missing keys
         this._settings = { ...this._defaults, ...result.settings };
@@ -52,7 +53,7 @@ class SettingsService {
       this._applyTheme();
       return this._settings;
     } catch (err) {
-      console.error('Failed to load settings:', err);
+      console.error("Failed to load settings:", err);
       this._settings = { ...this._defaults };
       return this._settings;
     }
@@ -65,7 +66,9 @@ class SettingsService {
    */
   async get(key) {
     if (!this._loaded) await this.load();
-    return this._settings[key] !== undefined ? this._settings[key] : this._defaults[key];
+    return this._settings[key] !== undefined
+      ? this._settings[key]
+      : this._defaults[key];
   }
 
   /**
@@ -79,7 +82,7 @@ class SettingsService {
       const oldValue = this._settings[key];
       this._settings[key] = value;
 
-      const result = await ipcRenderer.invoke('settings:set', key, value);
+      const result = await ipcRenderer.invoke("settings:set", key, value);
       if (result.success) {
         this._notifyChanged(key, value, oldValue);
         this._applyTheme();
@@ -109,10 +112,10 @@ class SettingsService {
    */
   async reset() {
     try {
-      const result = await ipcRenderer.invoke('settings:reset');
+      const result = await ipcRenderer.invoke("settings:reset");
       if (result.success) {
         this._settings = { ...this._defaults };
-        this._notifyChanged('*', this._settings, null);
+        this._notifyChanged("*", this._settings, null);
         this._applyTheme();
       }
       return this._settings;
@@ -130,12 +133,12 @@ class SettingsService {
     if (!root) return;
 
     // Set CSS custom properties
-    root.style.setProperty('--accent', this._settings.accentColor || '#1DB954');
+    root.style.setProperty("--accent", this._settings.accentColor || "#1DB954");
 
-    if (this._settings.theme === 'light') {
-      root.setAttribute('data-theme', 'light');
+    if (this._settings.theme === "light") {
+      root.setAttribute("data-theme", "light");
     } else {
-      root.setAttribute('data-theme', 'dark');
+      root.setAttribute("data-theme", "dark");
     }
   }
 
