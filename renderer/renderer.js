@@ -3434,7 +3434,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Play external file if passed on startup or from second instance
   async function playExternalFile(filePath) {
     if (!filePath) return;
-    const isHttp = filePath.startsWith("http://") || filePath.startsWith("https://");
+    const isHttp =
+      filePath.startsWith("http://") || filePath.startsWith("https://");
     let rawName = filePath.split(/[\\/]/).pop() || "Stream";
     if (isHttp) {
       try {
@@ -7139,6 +7140,7 @@ async function _loadSettings() {
     _applyNavMode(state.settings.navMode || "hover");
     _applyFont(state.settings.font || "outfit");
     _applyThemeMode(state.settings.theme || "dark");
+    _applyGlassMode(state.settings.fullGlass);
     _applyUiScale(state.settings.uiScale || "1");
     // Apply squiggly thumb style (circle = default, amoeba = rounded rect)
     _applySquigglyThumbStyle(state.settings.squigglyThumbStyle || "circle");
@@ -7873,6 +7875,10 @@ function _applyFont(font) {
   document.body.style.fontFamily = `var(--app-font)`;
 }
 
+function _applyGlassMode(on) {
+  document.documentElement.dataset.glass = on === true ? "on" : "off";
+}
+
 function _applyThemeMode(theme) {
   const mode = theme === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", mode);
@@ -8121,8 +8127,22 @@ async function _loadRecentPlayed() {
                 ? trackToPlay.artist.join(", ")
                 : "Unknown Artist",
           album: trackToPlay.album || "",
-          artwork: artSrc ? [{ src: artSrc }] : [],
+          artwork: [],
         });
+        if (artSrc) {
+          if (/^(https?|data|blob):/.test(artSrc)) {
+            navigator.mediaSession.metadata.artwork = [{ src: artSrc }];
+          } else {
+            fetch(artSrc)
+              .then((r) => r.blob())
+              .then((blob) => {
+                const url = URL.createObjectURL(blob);
+                if (navigator.mediaSession.metadata)
+                  navigator.mediaSession.metadata.artwork = [{ src: url }];
+              })
+              .catch(() => {});
+          }
+        }
         navigator.mediaSession.playbackState = "paused";
       }
 
@@ -8249,6 +8269,10 @@ function renderSettings() {
         <label class="settings-row settings-row--divider">
           <span>Disable Custom Queue (NATO) <span style="font-size:10px;color:var(--text-muted);font-weight:400;">(Replaces Custom Queue button &amp; section on Home with Shuffle &amp; Play)</span></span>
           <input type="checkbox" id="setting-disable-custom-queue">
+        </label>
+        <label class="settings-row settings-row--divider">
+          <span>Full glassmorphism</span>
+          <input type="checkbox" id="setting-fullglass">
         </label>
         <div class="settings-row settings-row--wrap">
           <span>Volume bar</span>
@@ -8472,6 +8496,12 @@ function renderSettings() {
   const expandedSidebar = $("setting-expanded-sidebar");
   const disableCustomQueue = $("setting-disable-custom-queue");
   const startSectionDropdown = $("setting-start-section");
+  const fullGlass = $("setting-fullglass");
+  if (fullGlass) fullGlass.checked = state.settings.fullGlass === true;
+  fullGlass?.addEventListener("change", async (e) => {
+    _applyGlassMode(e.target.checked);
+    await saveSetting("fullGlass", e.target.checked);
+  });
 
   if (startSectionDropdown) {
     const trigger = startSectionDropdown.querySelector(

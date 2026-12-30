@@ -563,6 +563,8 @@ async function _serveAudioFileAsync(request, filePath) {
       "Access-Control-Allow-Headers": "Range",
     };
 
+    const isHead = request.method === "HEAD";
+
     // Parse Range header for seek support
     const rangeHeader =
       request.headers.get("Range") || request.headers.get("range");
@@ -582,62 +584,49 @@ async function _serveAudioFileAsync(request, filePath) {
         }
 
         const chunkSize = clampedEnd - start + 1;
+        const headers = {
+          ...corsHeaders,
+          "Content-Type": mimeType,
+          "Content-Range": `bytes ${start}-${clampedEnd}/${fileSize}`,
+          "Content-Length": String(chunkSize),
+          "Accept-Ranges": "bytes",
+        };
+        if (isHead) return new Response(null, { status: 206, headers });
+
+        const { Readable } = require("stream");
         const nodeStream = fs.createReadStream(filePath, {
           start,
           end: clampedEnd,
         });
-        const webStream = new ReadableStream({
-          start(controller) {
-            nodeStream.on("data", (chunk) => {
-              global._lastAudioActivity = Date.now();
-              controller.enqueue(new Uint8Array(chunk));
-            });
-            nodeStream.on("end", () => controller.close());
-            nodeStream.on("error", (err) => controller.error(err));
-          },
-          cancel() {
-            nodeStream.destroy();
-          },
+        nodeStream.on("data", () => {
+          global._lastAudioActivity = Date.now();
         });
-
-        return new Response(webStream, {
+        return new Response(Readable.toWeb(nodeStream), {
           status: 206,
-          headers: {
-            ...corsHeaders,
-            "Content-Type": mimeType,
-            "Content-Range": `bytes ${start}-${clampedEnd}/${fileSize}`,
-            "Content-Length": String(chunkSize),
-            "Accept-Ranges": "bytes",
-          },
+          headers,
         });
       }
     }
 
     // Full file response
+    const headers = {
+      ...corsHeaders,
+      "Content-Type": mimeType,
+      "Content-Length": String(fileSize),
+      "Accept-Ranges": "bytes",
+    };
+    if (isHead) return new Response(null, { status: 200, headers });
+
+    const { Readable } = require("stream");
     const nodeStream = fs.createReadStream(filePath);
-    const webStream = new ReadableStream({
-      start(controller) {
-        nodeStream.on("data", (chunk) => {
-          global._lastAudioActivity = Date.now();
-          controller.enqueue(new Uint8Array(chunk));
-        });
-        nodeStream.on("end", () => controller.close());
-        nodeStream.on("error", (err) => controller.error(err));
-      },
-      cancel() {
-        nodeStream.destroy();
-      },
+    nodeStream.on("data", () => {
+      global._lastAudioActivity = Date.now();
     });
 
     console.log(`[nova-media:local] Serving via ReadableStream: ${filePath}`);
-    return new Response(webStream, {
+    return new Response(Readable.toWeb(nodeStream), {
       status: 200,
-      headers: {
-        ...corsHeaders,
-        "Content-Type": mimeType,
-        "Content-Length": String(fileSize),
-        "Accept-Ranges": "bytes",
-      },
+      headers,
     });
   } catch (err) {
     console.error("[nova-media:local] serveAudioFile error:", err.message);

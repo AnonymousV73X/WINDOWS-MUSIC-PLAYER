@@ -2732,9 +2732,29 @@ async function _downloadAndTagTrackInner(
   ctx,
   fmt = "m4a",
 ) {
+  let _maxStage = 0;
+  const _stageOrder = { resolving: 1, downloading: 2, tagging: 3, done: 4 };
+  const safeProgress = (p) => {
+    if (!onProgress || !p) return;
+    const ord = _stageOrder[p.status] || 0;
+    if (ord > 0 && ord < _maxStage) {
+      p = {
+        ...p,
+        status:
+          _maxStage === 2
+            ? "downloading"
+            : _maxStage === 3
+              ? "tagging"
+              : p.status,
+      };
+    } else if (ord > _maxStage) {
+      _maxStage = ord;
+    }
+    onProgress(p);
+  };
   try {
     const dir = _ensureWritableDir(targetFolder);
-    return await _downloadCore(trackInfo, dir, onProgress, trackId, ctx, fmt);
+    return await _downloadCore(trackInfo, dir, safeProgress, trackId, ctx, fmt);
   } catch (err) {
     throw await _finalizeError(err);
   }

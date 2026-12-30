@@ -46,11 +46,14 @@
         if (parsed && parsed.theme === "light") {
           document.documentElement.setAttribute("data-theme", "light");
         }
+        if (parsed && parsed.fullGlass === true) {
+          document.documentElement.setAttribute("data-glass", "on");
+        }
         if (parsed && parsed.accentColor) {
           document.documentElement.style.setProperty("--green", parsed.accentColor);
         }
       }
-    } catch (_) {}
+    } catch (_) { }
 
     // Activate Figtree CSS once loaded (non-blocking).
     document.getElementById('figtree-css').addEventListener('load', function () {
@@ -183,9 +186,16 @@
       <span class="titlebar-name">NovaTune</span>
     </div>
     <div class="win-controls">
-      <button class="win-btn" id="win-min" aria-label="Minimize"><svg viewBox="0 0 12 12"><line x1="1.5" y1="6" x2="10.5" y2="6"/></svg></button>
-      <button class="win-btn" id="win-max" aria-label="Maximize"><svg viewBox="0 0 12 12"><rect x="1.75" y="1.75" width="8.5" height="8.5" rx="1.2"/></svg></button>
-      <button class="win-btn win-close" id="win-close" aria-label="Close"><svg viewBox="0 0 12 12"><line x1="1.75" y1="1.75" x2="10.25" y2="10.25"/><line x1="10.25" y1="1.75" x2="1.75" y2="10.25"/></svg></button>
+      <button class="win-btn" id="win-min" aria-label="Minimize"><svg viewBox="0 0 12 12">
+          <line x1="1.5" y1="6" x2="10.5" y2="6" />
+        </svg></button>
+      <button class="win-btn" id="win-max" aria-label="Maximize"><svg viewBox="0 0 12 12">
+          <rect x="1.75" y="1.75" width="8.5" height="8.5" rx="1.2" />
+        </svg></button>
+      <button class="win-btn win-close" id="win-close" aria-label="Close"><svg viewBox="0 0 12 12">
+          <line x1="1.75" y1="1.75" x2="10.25" y2="10.25" />
+          <line x1="10.25" y1="1.75" x2="1.75" y2="10.25" />
+        </svg></button>
     </div>
   </div>
 
@@ -204,7 +214,8 @@
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
         <input type="text" id="search-input" placeholder="Search" spellcheck="false">
-        <button class="sidebar-help-btn" id="sidebar-download-btn" aria-label="Music Downloader" data-tooltip="Music Downloader" style="margin-right: 4px;">
+        <button class="sidebar-help-btn" id="sidebar-download-btn" aria-label="Music Downloader"
+          data-tooltip="Music Downloader" style="margin-right: 4px;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
 
@@ -212,13 +223,13 @@
 
 
 
-            
-              
-                <path
-                  d="M8 12.0001L12 16.0001M12 16.0001L16 12.0001M12 16.0001V6.80006C12 5.40935 12 4.714 11.4495 3.93546C11.0837 3.41818 10.0306 2.77974 9.40278 2.69468C8.45789 2.56666 8.09907 2.75384 7.38143 3.1282C4.18333 4.79649 2 8.14331 2 12.0001C2 17.5229 6.47715 22.0001 12 22.0001C17.5228 22.0001 22 17.5229 22 12.0001C22 8.29865 19.989 5.06693 17 3.33788"
-                  ></path>
-              
-            
+
+
+            <path
+              d="M8 12.0001L12 16.0001M12 16.0001L16 12.0001M12 16.0001V6.80006C12 5.40935 12 4.714 11.4495 3.93546C11.0837 3.41818 10.0306 2.77974 9.40278 2.69468C8.45789 2.56666 8.09907 2.75384 7.38143 3.1282C4.18333 4.79649 2 8.14331 2 12.0001C2 17.5229 6.47715 22.0001 12 22.0001C17.5228 22.0001 22 17.5229 22 12.0001C22 8.29865 19.989 5.06693 17 3.33788">
+            </path>
+
+
 
 
 
@@ -425,8 +436,10 @@
               </svg>
             </span>
           </button>
-          <button class="playlist-import-fab" id="playlist-import-btn" data-tooltip="Import Playlist" aria-label="Import Playlist" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button class="playlist-import-fab" id="playlist-import-btn" data-tooltip="Import Playlist"
+            aria-label="Import Playlist" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>

@@ -9646,3 +9646,194 @@ body.qd-dragging * {
   cursor: default !important;
   user-select: none !important;
 }
+
+/* ===== Full glassmorphism: Home ===== */
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) {
+  background-image:
+    radial-gradient(520px 380px at 8% 12%, color-mix(in srgb, var(--green) 24%, transparent), transparent 70%),
+    radial-gradient(560px 420px at 96% 45%, color-mix(in srgb, var(--green) 15%, transparent), transparent 70%),
+    radial-gradient(460px 360px at 30% 96%, rgba(120, 90, 255, 0.14), transparent 70%);
+}
+:root[data-glass="on"] .section-surface:has(> .home-hero) .home-hero,
+:root[data-glass="on"] .section-surface:has(> .home-hero) .section-panel,
+:root[data-glass="on"] .section-surface:has(> .home-hero) .home-cq-card {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.09)) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  backdrop-filter: blur(24px) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+}
+:root[data-glass="on"] .section-surface:has(> .home-hero) .home-cq-card:hover {
+  border-color: color-mix(in srgb, var(--green) 50%, transparent) !important;
+}
+:root[data-glass="on"] .section-surface:has(> .home-hero) .mini-track-row {
+  border-radius: 14px;
+}
+:root[data-glass="on"] .section-surface:has(> .home-hero) .mini-track-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+:root[data-theme="light"][data-glass="on"] .section-surface:has(> .home-hero) :is(.home-hero, .section-panel, .home-cq-card) {
+  border-color: rgba(255, 255, 255, 0.9) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.4) 60%, rgba(255, 255, 255, 0.55)) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1), inset 0 1px 1px #fff !important;
+}
+:root[data-theme="light"][data-glass="on"] .section-surface:has(> .home-hero) .mini-track-row:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(#shuffle-play-btn, #home-shuffle-btn, .cqb-home-btn, .cqb-chip-btn, #lyrics-toggle-btn, #sort-trigger) {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.09)) !important;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+  color: var(--text-primary) !important;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(#shuffle-play-btn, #home-shuffle-btn, .cqb-home-btn) {
+  border-color: color-mix(in srgb, var(--green) 60%, transparent) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--green) 45%, transparent), color-mix(in srgb, var(--green) 18%, transparent)) !important;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(#shuffle-play-btn, #home-shuffle-btn, .cqb-home-btn, .cqb-chip-btn, #lyrics-toggle-btn, #sort-trigger):hover {
+  filter: brightness(1.18);
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(.cqb-chip-btn, #lyrics-toggle-btn, #sort-trigger) {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.45)) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), inset 0 1px 1px #fff !important;
+}
+
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(.titlebar, .app-body, .content, .toolbar, .track-area) {
+  background: transparent !important;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(.sidebar, .now-playing) {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.06)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.3), inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(.sidebar, .now-playing) {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.45)) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), inset 0 1px 1px #fff !important;
+}
+
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(.sidebar-search, .nav-item.active) {
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.09)) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(.sidebar-search, .nav-item.active) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5)) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 1px 1px #fff, inset 0 0 0 1px rgba(0, 0, 0, 0.06) !important;
+}
+
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) .sidebar .nav-item.active::before {
+  content: "";
+  left: 8px;
+  top: 8px;
+  transform: none;
+  width: 4px;
+  height: 4px;
+  min-width: 4px;
+  padding: 0;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+}
+
+/* sidebar filter would stop the suggestions from blurring what is behind them */
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) .sidebar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) .search-suggestions {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(40, 40, 48, 0.72), rgba(14, 14, 18, 0.62)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) .search-suggestions button:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) .search-suggestions {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.7)) !important;
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) .search-suggestions button:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) .sidebar-tooltip-portal {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.09)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) .sidebar-tooltip-portal {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.55)) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1), inset 0 1px 1px #fff !important;
+}
+
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) #sort-menu {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.08)), rgba(20, 20, 24, 0.45) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) #sort-menu .dropdown-item {
+  border-radius: 10px;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) #sort-menu .dropdown-item:is(:hover, .active) {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) #sort-menu {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65)) !important;
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) #sort-menu .dropdown-item:is(:hover, .active) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) #lyrics-panel:not(.floating):not(.closed) {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.06)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.3), inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) #lyrics-panel:not(.floating) :is(.lyrics-header, .lyrics-body) {
+  background: transparent !important;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) #lyrics-panel:not(.floating) .lyrics-header {
+  border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) #lyrics-panel:not(.floating):not(.closed) {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.45)) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), inset 0 1px 1px #fff !important;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(#lyrics-panel.floating, .float-nav-trigger, .lyrics-sync-controls, #synced-badge) {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.08)), rgba(20, 20, 24, 0.45) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+}
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) #lyrics-panel.floating :is(.lyrics-header, .lyrics-body) {
+  background: transparent !important;
+}
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(#lyrics-panel.floating, .float-nav-trigger, .lyrics-sync-controls, #synced-badge) {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65)) !important;
+}
