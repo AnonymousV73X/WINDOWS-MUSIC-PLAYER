@@ -9823,7 +9823,7 @@ body.qd-dragging * {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.45)) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), inset 0 1px 1px #fff !important;
 }
-:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(#lyrics-panel.floating, .float-nav-trigger, .lyrics-sync-controls) {
+:root[data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(#lyrics-panel.floating, .float-nav-trigger, .lyrics-sync-controls, #synced-badge) {
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.08)), rgba(20, 20, 24, 0.45) !important;
   -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
@@ -9833,7 +9833,7 @@ body.qd-dragging * {
 :root[data-glass="on"] body:has(.nav-item[data-section="home"].active) #lyrics-panel.floating :is(.lyrics-header, .lyrics-body) {
   background: transparent !important;
 }
-:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(#lyrics-panel.floating, .float-nav-trigger, .lyrics-sync-controls) {
+:root[data-theme="light"][data-glass="on"] body:has(.nav-item[data-section="home"].active) :is(#lyrics-panel.floating, .float-nav-trigger, .lyrics-sync-controls, #synced-badge) {
   border-color: rgba(0, 0, 0, 0.08) !important;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65)) !important;
 }
